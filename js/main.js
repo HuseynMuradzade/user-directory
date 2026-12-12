@@ -1,7 +1,4 @@
-// Reflection: Why should ui.js not call fetch or localStorage directly?
-// Each module should have one job. ui.js only draws the data it receives, so
-// the server or the storage can change without touching the page code. It is
-// also easier to read, test and reuse.
+import { filterUsers } from "./filter.js";
 import { getUsers } from "./api.js";
 import { getPosts } from "./posts.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
@@ -16,14 +13,15 @@ const state = {
   posts: {}, // userId -> posts
 };
 
-function visibleUsers() {
-  return state.users
-    .filter((u) => u.name.toLowerCase().includes(state.search))
-    .filter((u) => !state.favOnly || state.favs.includes(u.id));
-}
+const visibleUsers = () => filterUsers(state.users, state);
 
 const render = () =>
-  renderUsers(visibleUsers(), state.favs, state.openId, state.posts[state.openId]);
+  renderUsers(
+    visibleUsers(),
+    state.favs,
+    state.openId,
+    state.posts[state.openId],
+  );
 
 async function togglePosts(id) {
   state.openId = state.openId === id ? null : id;
