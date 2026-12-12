@@ -1,4 +1,4 @@
-import { filterUsers } from "./filter.js";
+import { filterUsers, sortUsers } from "./filter.js";
 import { getUsers } from "./api.js";
 import { getPosts } from "./posts.js";
 import { KEYS, load, save, saveCache, loadCache } from "./storage.js";
@@ -9,11 +9,13 @@ const state = {
   favs: load(KEYS.favs, []),
   search: "",
   favOnly: false,
+  sort: "name",
   openId: null, // user whose posts are shown
   posts: {}, // userId -> posts
 };
 
-const visibleUsers = () => filterUsers(state.users, state);
+const visibleUsers = () =>
+  sortUsers(filterUsers(state.users, state), state.sort);
 
 const render = () =>
   renderUsers(
@@ -48,6 +50,10 @@ document.getElementById("search").addEventListener("input", (e) => {
 });
 document.getElementById("favOnly").addEventListener("change", (e) => {
   state.favOnly = e.target.checked;
+  render();
+});
+document.getElementById("sort").addEventListener("change", (e) => {
+  state.sort = e.target.value;
   render();
 });
 document.getElementById("list").addEventListener("click", (e) => {
