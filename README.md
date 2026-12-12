@@ -2,7 +2,7 @@
 
 Search users, save favorites and read their posts.
 
-Live: https://YOUR-USERNAME.github.io/user-directory/
+Live: https://HuseynMuradzade.github.io/user-directory/
 
 ## Run locally
 
