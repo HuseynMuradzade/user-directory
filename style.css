@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+#list { list-style: none; padding: 0; }
+#list > li { border-bottom: 1px solid #ddd; padding: 0.5rem 0; }
+button.fav, button.name { border: 0; background: none; cursor: pointer; font: inherit; }
+button.fav { color: #b8860b; }
+button.name { color: #1f3b68; font-weight: 600; }
